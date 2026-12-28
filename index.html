@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop the Look | The Effortless Everyday Denim</title>
+  <meta name="description" content="Shop the Effortless Everyday Denim outfit featuring a fitted black baby tee, portable mini fan, black hobo shoulder bag, wide-leg raw hem jeans, and retro low-top sneakers." />
+
+  <!-- Open Graph / Pinterest Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shop the Look: The Effortless Everyday Denim" />
+  <meta property="og:description" content="Curated casual chic wardrobe essentials. Tap to shop every piece in this effortless denim look." />
+  <meta property="og:image" content="everyday-denim-pin.jpg" />
+
+  <!-- Google Fonts matching the Pin typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F7F4EE;
+      --bg-band: #F1ECE3;
+      --card-white: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5E5952;
+      --accent-taupe: #B8B3AA;
+      --accent-denim: #537096;
+      --border-soft: rgba(26, 26, 26, 0.08);
+      --shadow-soft: 0 10px 30px rgba(26, 26, 26, 0.06);
+      --shadow-hover: 0 14px 34px rgba(26, 26, 26, 0.11);
+      --radius-card: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Compliance Disclosure Strip */
+    .disclosure-bar {
+      background-color: var(--bg-band);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    /* Editorial Header */
+    .page-header {
+      text-align: center;
+      padding: 36px 20px 26px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .subheadline {
+      font-size: clamp(0.82rem, 2.5vw, 0.98rem);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .header-divider {
+      width: 96px;
+      height: 1px;
+      background-color: var(--accent-taupe);
+      margin: 18px auto 14px;
+    }
+
+    .header-caption {
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Main Container */
+    .main-container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 18px 56px;
+      flex: 1;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Column: Hero Pin Image */
+    .look-preview-card {
+      background-color: var(--card-white);
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 179, 170, 0.45);
+      box-shadow: var(--shadow-soft);
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .look-preview-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      object-fit: cover;
+      aspect-ratio: 2 / 3;
+      background-color: var(--bg-band);
+    }
+
+    .image-fallback {
+      display: none;
+      aspect-ratio: 2 / 3;
+      border-radius: 13px;
+      background-color: var(--bg-band);
+      color: var(--text-secondary);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Right Column: Shoppable Product Stack */
+    .items-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+      padding-left: 4px;
+    }
+
+    .product-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--card-white);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-soft);
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover,
+    .product-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-taupe);
+      outline: none;
+    }
+
+    .product-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .item-index {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .item-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .item-slash {
+      color: var(--accent-taupe);
+      font-size: 1.35rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .item-info {
+      min-width: 0;
+    }
+
+    .item-category {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .item-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .item-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .shop-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .product-card:hover .shop-btn {
+      background-color: var(--accent-denim);
+    }
+
+    /* Footer */
+    .page-footer {
+      background-color: var(--bg-band);
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 20px 34px;
+      text-align: center;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .footer-disclosure {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Mobile Tuning */
+    @media (max-width: 560px) {
+      .page-header {
+        padding: 28px 16px 20px;
+      }
+
+      .product-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .shop-btn {
+        justify-content: center;
+        width: 100%;
+        padding: 12px 16px;
+      }
+    }
+
+    /* Desktop Split Editorial Layout */
+    @media (min-width: 860px) {
+      .editorial-grid {
+        grid-template-columns: 400px 1fr;
+        gap: 36px;
+      }
+
+      .look-preview-card {
+        position: sticky;
+        top: 24px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="disclosure-bar">
+    Affiliate Disclosure: As an Amazon Associate, I earn from qualifying purchases.
+  </div>
+
+  <header class="page-header">
+    <p class="eyebrow">Curated Casual Chic &bull; Tap to Shop</p>
+    <h1>SHOP THE LOOK</h1>
+    <p class="subheadline">The Effortless Everyday Denim</p>
+    <div class="header-divider"></div>
+    <p class="header-caption">Select any piece below to view details directly on Amazon.</p>
+  </header>
+
+  <main class="main-container">
+    <div class="editorial-grid">
+
+      <!-- Outfit Visual Preview -->
+      <aside class="look-preview-card">
+        <img
+          src="everyday-denim-pin.jpg"
+          alt="Shop the Look editorial outfit featuring a fitted black baby tee, portable mini fan, black hobo shoulder bag, wide-leg blue denim jeans, and retro low-top sneakers"
+          onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex';"
+        />
+        <div id="imgFallback" class="image-fallback">
+          <strong>Outfit Pin Preview</strong>
+          <span>Save your Pin image as <code>everyday-denim-pin.jpg</code> in the same folder as <code>index.html</code>.</span>
+        </div>
+      </aside>
+
+      <!-- 5 Shoppable Pieces -->
+      <section class="items-section" aria-label="Outfit Pieces">
+        <p class="section-label">5 Featured Wardrobe Pieces</p>
+
+        <!-- 01 -->
+        <a
+          class="product-card"
+          href="https://www.amazon.com/SAMPEEL-Basic-Fitted-Summer-Clothes/dp/B0CNSL8NB2?crid=1W4H1JIDBXKN&amp;dib=eyJ2IjoiMSJ9.maKDixZnFGHI8hVyq2i_F5_9qikCEkGthJ7rXD-sFgla0g5gkuXJINuTWq9mqumdqb4MVMiDPXyva3NhdxqURtCKfu5uSB5xoUq6h0TDnCzJbTtwdvBBWw9h_qhWaL8YWeHQmLAt4HFtfPVxAADfy803z5hntjFES_X5AB1KmXQOb1tzIpmBEuAnEUqxZre4_SwG5tb1F4UE__FUhqjHFbWL6iEEi2bHmlU9Di1xB1olm0gajUKjQ3TaBFv3PoFKX63e-oNkoOuckZyddVkhOFglYuGkUwVQFpFI-W_VQ8g.WS3p9FnklDA4BYoN7GTI0EADkSw1djWPTBnrahS3x1M&amp;dib_tag=se&amp;keywords=blacky%2Bbaby%2Btee&amp;qid=1798449949&amp;sprefix=jisuli%2Caps%2C8313&amp;sr=8-5-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1&amp;psc=1&amp;linkCode=ll2&amp;tag=arcinfinds20-20&amp;linkId=30adba99aebd6c7d45a7374b001e8410&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+        >
+          <div class="product-left">
+            <div class="item-index" aria-hidden="true">
+              <span class="item-num">01</span>
+              <span class="item-slash">/</span>
+            </div>
+            <div class="item-info">
+              <p class="item-category">Fitted Baby Tee</p>
+              <h2 class="item-name">Slim Fit Black Crew Neck Baby Tee</h2>
+              <p class="item-note">Clean minimalist short-sleeve staple designed for everyday layering.</p>
+            </div>
+          </div>
+          <span class="shop-btn">Shop Now &rarr;</span>
+        </a>
+
+        <!-- 02 -->
+        <a
+          class="product-card"
+          href="https://www.amazon.com/Koonie-Portable-Handheld-Ajustable-Rechargeable/dp/B0FMXSX851?crid=9OOIFSHYUCL3&amp;dib=eyJ2IjoiMSJ9.aDmuGPJ1Q61PZCrzik0lAXGSR_dUBD_-KjgJfkcJNVCM35sG0B0b0_u75BNMu4r0B_KhD3aZrHm-XyZJelZEvKNy6Cxtjcrl-jFlojY3KIdZgj3hgzFRqcqQQngvX9FRuB_jGVH0_4ilcHRbJ8Lycd4GCEcmXdBGXFsk1sIL3zDDMo0iB6SOx7kHjx0sZxlYg5Knppg8SoD5b4bYZdWCfTJHM26yImmSMDGDFNHtHnVj8P-rjvndPR6T2iuyymOJ-w72Br45CdEdqYF-jkrhPKoflDhiiwb1TYIkBl6NL1w.3gMdQJmfs-zu0Tv0ORgOnFih4GZwFerYLR3rXHOR2oY&amp;dib_tag=se&amp;keywords=jisulife%2Bhandheld%2Bfan&amp;qid=1798449724&amp;sprefix=jisulife%2Bhanheld%2Bfa%2Caps%2C9306&amp;sr=8-8&amp;th=1&amp;linkCode=ll2&amp;tag=arcinfinds20-20&amp;linkId=0f8cc6c0b561b2f4640692cba26e48c3&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+        >
+          <div class="product-left">
+            <div class="item-index" aria-hidden="true">
+              <span class="item-num">02</span>
+              <span class="item-slash">/</span>
+            </div>
+            <div class="item-info">
+              <p class="item-category">Portable Mini Fan</p>
+              <h2 class="item-name">Rechargeable Foldable Portable Handheld Mini Fan</h2>
+              <p class="item-note">Compact multi-speed personal fan for warm commutes and travel days.</p>
+            </div>
+          </div>
+          <span class="shop-btn">Shop Now &rarr;</span>
+        </a>
+
+        <!-- 03 -->
+        <a
+          class="product-card"
+          href="https://www.amazon.com/KKXIU-Shoulder-Handbags-Underarm-Removable/dp/B0DKMQ7958?th=1&amp;linkCode=ll2&amp;tag=arcinfinds20-20&amp;linkId=5613ed9e4730fa235f7fee284273b865&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+        >
+          <div class="product-left">
+            <div class="item-index" aria-hidden="true">
+              <span class="item-num">03</span>
+              <span class="item-slash">/</span>
+            </div>
+            <div class="item-info">
+              <p class="item-category">Hobo Shoulder Bag</p>
+              <h2 class="item-name">Black Curved Faux Leather Hobo Shoulder Bag</h2>
+              <p class="item-note">Sleek underarm silhouette with soft structure for daily essentials.</p>
+            </div>
+          </div>
+          <span class="shop-btn">Shop Now &rarr;</span>
+        </a>
+
+        <!-- 04 -->
+        <a
+          class="product-card"
+          href="https://www.amazon.com/Trendy-Queen-Relaxed-Straight-Comfort/dp/B0FF432J8T?pd_rd_w=0gsvk&amp;content-id=amzn1.sym.67f8cf21-ade4-4299-b433-69e404eeecf1&amp;pf_rd_p=67f8cf21-ade4-4299-b433-69e404eeecf1&amp;pf_rd_r=P2JJQ71NWJ9PB463RW9Z&amp;pd_rd_wg=2FUhU&amp;pd_rd_r=d4fcd5fc-e001-4d29-9de5-1286422c4c08&amp;pd_rd_i=B0FF432J8T&amp;th=1&amp;psc=1&amp;linkCode=ll2&amp;tag=arcinfinds20-20&amp;linkId=442ce092755186177c3ef8ca71a38a8b&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+        >
+          <div class="product-left">
+            <div class="item-index" aria-hidden="true">
+              <span class="item-num">04</span>
+              <span class="item-slash">/</span>
+            </div>
+            <div class="item-info">
+              <p class="item-category">Wide-Leg Jeans</p>
+              <h2 class="item-name">High-Waisted Relaxed Wide-Leg Raw Hem Denim Jeans</h2>
+              <p class="item-note">Effortless baggy drape in classic blue wash with subtle raw hems.</p>
+            </div>
+          </div>
+          <span class="shop-btn">Shop Now &rarr;</span>
+        </a>
+
+        <!-- 05 -->
+        <a
+          class="product-card"
+          href="https://www.amazon.com/gp/product/B07SC3D7XY?smid=A2LQG0V3CIFJSE&amp;th=1&amp;psc=1&amp;linkCode=ll2&amp;tag=arcinfinds20-20&amp;linkId=47e07bd2a419dbc123dacdf279dd05bc&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+        >
+          <div class="product-left">
+            <div class="item-index" aria-hidden="true">
+              <span class="item-num">05</span>
+              <span class="item-slash">/</span>
+            </div>
+            <div class="item-info">
+              <p class="item-category">Retro Sneakers</p>
+              <h2 class="item-name">Birch and Midnight Classic Retro Low-Top Sneakers</h2>
+              <p class="item-note">Timeless slim-profile everyday sneakers with contrast stripe detail.</p>
+            </div>
+          </div>
+          <span class="shop-btn">Shop Now &rarr;</span>
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p class="footer-tagline">Aesthetic Wardrobe Essentials &bull; Save &amp; Shop</p>
+    <p class="footer-disclosure">
+      As an Amazon Associate, I earn from qualifying purchases. Product availability and details are subject to change on Amazon.
+    </p>
+  </footer>
+
+</body>
+</html>
